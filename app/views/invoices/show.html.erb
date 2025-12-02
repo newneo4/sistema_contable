@@ -1,0 +1,15 @@
+<% content_for :title, t('views.invoices.show') %>
+
+<div class="w-full">
+  <div class="flex justify-between items-center mb-6">
+    <h1><%= t('views.invoices.show') %></h1>
+  </div>
+
+  <%= render @invoice %>
+
+  <div class="flex gap-4 mt-6">
+    <%= link_to t('views.common.edit'), edit_invoice_path(@invoice), class: "btn-secondary" %>
+    <%= link_to t('views.invoices.back_to_invoices'), invoices_path, class: "btn-secondary" %>
+    <%= button_to t('views.invoices.destroy'), @invoice, method: :delete, class: "btn-danger", data: { turbo_confirm: t('views.common.confirm_delete') } %>
+  </div>
+</div>

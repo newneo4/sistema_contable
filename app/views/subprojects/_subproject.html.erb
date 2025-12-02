@@ -1,0 +1,23 @@
+<div id="<%= dom_id subproject %>" class="card">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.subproject.work_area') %>:</strong>
+      <p><%= subproject.work_area.name if subproject.work_area %></p>
+    </div>
+    
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.subproject.name') %>:</strong>
+      <p class="text-lg font-semibold"><%= subproject.name %></p>
+    </div>
+    
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.subproject.budget') %>:</strong>
+      <p class="text-lg font-semibold" style="color: var(--primary);"><%= number_to_currency(subproject.budget, unit: "S/ ") %></p>
+    </div>
+    
+    <div class="md:col-span-2">
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.subproject.description') %>:</strong>
+      <p class="text-gray-700"><%= subproject.description %></p>
+    </div>
+  </div>
+</div>

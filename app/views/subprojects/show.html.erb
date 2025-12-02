@@ -1,0 +1,15 @@
+<% content_for :title, t('views.subprojects.show') %>
+
+<div class="w-full">
+  <div class="flex justify-between items-center mb-6">
+    <h1><%= t('views.subprojects.show') %></h1>
+  </div>
+
+  <%= render @subproject %>
+
+  <div class="flex gap-4 mt-6">
+    <%= link_to t('views.common.edit'), edit_subproject_path(@subproject), class: "btn-secondary" %>
+    <%= link_to t('views.subprojects.back_to_subprojects'), subprojects_path, class: "btn-secondary" %>
+    <%= button_to t('views.subprojects.destroy'), @subproject, method: :delete, class: "btn-danger", data: { turbo_confirm: t('views.common.confirm_delete') } %>
+  </div>
+</div>

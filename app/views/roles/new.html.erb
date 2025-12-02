@@ -1,0 +1,9 @@
+<% content_for :title, t('views.roles.new') %>
+
+<div class="w-full">
+  <h1 class="mb-6"><%= t('views.roles.new') %></h1>
+
+  <%= render "form", role: @role %>
+
+  <%= link_to t('views.roles.back_to_roles'), roles_path, class: "btn-secondary mt-4" %>
+</div>

@@ -1,0 +1,9 @@
+<% content_for :title, t('views.subprojects.new') %>
+
+<div class="w-full">
+  <h1 class="mb-6"><%= t('views.subprojects.new') %></h1>
+
+  <%= render "form", subproject: @subproject %>
+
+  <%= link_to t('views.subprojects.back_to_subprojects'), subprojects_path, class: "btn-secondary mt-4" %>
+</div>

@@ -1,0 +1,25 @@
+<%= form_with(model: role, class: "contents") do |form| %>
+  <% if role.errors.any? %>
+    <div id="error_explanation" style="background-color: #fef2f2; color: var(--danger); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border: 1px solid #fecaca;">
+      <h2 style="font-size: 1rem; margin-bottom: 0.5rem;"><%= pluralize(role.errors.count, "error") %> prohibited this role from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% role.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <div class="form-group">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-input" %>
+    </div>
+
+    <div class="flex gap-4 mt-4">
+      <%= form.submit class: "btn-primary" %>
+      <%= link_to "Cancelar", roles_path, class: "btn-secondary" %>
+    </div>
+  </div>
+<% end %>

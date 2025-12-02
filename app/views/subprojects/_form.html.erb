@@ -1,0 +1,47 @@
+<%= form_with(model: subproject, class: "contents") do |form| %>
+  <% if subproject.errors.any? %>
+    <div id="error_explanation" style="background-color: #fef2f2; color: var(--danger); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border: 1px solid #fecaca;">
+      <h2 style="font-size: 1rem; margin-bottom: 0.5rem;"><%= pluralize(subproject.errors.count, "error") %> prohibited this subproject from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% subproject.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <!-- Work Area Select -->
+    <div class="form-group">
+      <%= form.label :work_area_id, "Área de trabajo", class: "form-label" %>
+      <%= form.collection_select :work_area_id, @work_areas, :id, :name,
+        { prompt: "Seleccione un área de trabajo" },
+        class: "form-input"
+      %>
+    </div>
+
+    <!-- Name -->
+    <div class="form-group">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-input" %>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <%= form.label :description, class: "form-label" %>
+      <%= form.text_area :description, rows: 4, class: "form-input" %>
+    </div>
+
+    <!-- Budget -->
+    <div class="form-group">
+      <%= form.label :budget, class: "form-label" %>
+      <%= form.text_field :budget, class: "form-input" %>
+    </div>
+
+    <div class="flex gap-4 mt-4">
+      <%= form.submit "Guardar", class: "btn-primary" %>
+      <%= link_to "Cancelar", subprojects_path, class: "btn-secondary" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,43 @@
+<% content_for :title, t('activerecord.models.subproject').pluralize %>
+
+<div class="w-full">
+  <div class="flex justify-between items-center mb-6">
+    <h1><%= t('activerecord.models.subproject').pluralize %></h1>
+    <%= link_to t('helpers.submit.create'), new_subproject_path, class: "btn-primary" %>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t('activerecord.attributes.subproject.name') %></th>
+          <th><%= t('activerecord.attributes.subproject.budget') %></th>
+          <th><%= t('activerecord.models.work_area') %></th>
+          <th><%= t('views.common.actions') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @subprojects.each do |subproject| %>
+          <tr>
+            <td><%= subproject.name %></td>
+            <td><%= number_to_currency(subproject.budget, unit: "S/ ") %></td>
+            <td><%= subproject.work_area.name if subproject.work_area %></td>
+            <td>
+              <div class="flex gap-2">
+                <%= link_to t('views.common.show'), subproject, class: "btn-secondary" %>
+                <%= link_to t('views.common.edit'), edit_subproject_path(subproject), class: "btn-secondary" %>
+                <%= button_to t('views.common.delete'), subproject, method: :delete, class: "btn-danger", data: { turbo_confirm: t('views.common.confirm_delete') } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if @subprojects.empty? %>
+      <div class="p-4 text-center text-gray-500">
+        <%= t('views.common.no_records') %>
+      </div>
+    <% end %>
+  </div>
+</div>

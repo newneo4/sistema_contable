@@ -1,0 +1,15 @@
+<% content_for :title, t('views.work_areas.show') %>
+
+<div class="w-full">
+  <div class="flex justify-between items-center mb-6">
+    <h1><%= t('views.work_areas.show') %></h1>
+  </div>
+
+  <%= render @work_area %>
+
+  <div class="flex gap-4 mt-6">
+    <%= link_to t('views.common.edit'), edit_work_area_path(@work_area), class: "btn-secondary" %>
+    <%= link_to t('views.work_areas.back_to_work_areas'), work_areas_path, class: "btn-secondary" %>
+    <%= button_to t('views.work_areas.destroy'), @work_area, method: :delete, class: "btn-danger", data: { turbo_confirm: t('views.common.confirm_delete') } %>
+  </div>
+</div>

@@ -1,0 +1,165 @@
+es:
+  activerecord:
+    errors:
+      messages:
+        record_invalid: "La validación falló: %{errors}"
+        restrict_dependent_destroy:
+          has_one: "No se puede eliminar el registro porque existe un %{record} dependiente"
+          has_many: "No se puede eliminar el registro porque existen %{record} dependientes"
+    models:
+      user: "Usuario"
+      invoice: "Factura"
+      project: "Proyecto"
+      subproject: "Subproyecto"
+      work_area: "Áreas de Trabajo"
+      role: "Roles"
+      comment: "Comentario"
+      user_subproject: "Asignación de Usuario"
+    attributes:
+      user:
+        email: "Correo Electrónico"
+        password: "Contraseña"
+        password_confirmation: "Confirmar Contraseña"
+        name: "Nombre"
+        dni: "DNI"
+        role: "Rol"
+      invoice:
+        amount: "Monto"
+        date: "Fecha"
+        description: "Descripción"
+        status: "Estado"
+        supplier: "Proveedor"
+        notes: "Notas"
+        file: "Archivo"
+        subproject: "Subproyecto"
+        subproject_id: "Subproyecto"
+      work_area:
+        name: "Nombre"
+        description: "Descripción"
+      subproject:
+        name: "Nombre"
+        description: "Descripción"
+        budget: "Presupuesto"
+        work_area: "Área de Trabajo"
+        work_area_id: "Área de Trabajo"
+      role:
+        name: "Nombre"
+      comment:
+        content: "Contenido"
+        user: "Usuario"
+        invoice: "Factura"
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d de %b"
+      long: "%d de %B de %Y"
+  time:
+    formats:
+      default: "%a, %d de %b de %Y %H:%M:%S %z"
+      short: "%d de %b %H:%M"
+      long: "%d de %B de %Y %H:%M"
+  helpers:
+    submit:
+      create: "Crear"
+      update: "Actualizar %{model}"
+      submit: "Guardar %{model}"
+      invoice:
+        create: "Crear Factura"
+        update: "Actualizar Factura"
+      work_area:
+        create: "Crear Área de Trabajo"
+        update: "Actualizar Área de Trabajo"
+      subproject:
+        create: "Crear Subproyecto"
+        update: "Actualizar Subproyecto"
+      role:
+        create: "Crear Rol"
+        update: "Actualizar Rol"
+  views:
+    common:
+      actions: "Acciones"
+      edit: "Editar"
+      delete: "Eliminar"
+      show: "Ver"
+      back: "Volver"
+      new: "Nuevo"
+      cancel: "Cancelar"
+      save: "Guardar"
+      confirm_delete: "¿Estás seguro?"
+      no_records: "No hay registros encontrados."
+      search: "Buscar..."
+      dashboard: "Panel de Control"
+      logout: "Cerrar Sesión"
+      profile: "Perfil"
+      welcome: "Bienvenido"
+    invoices:
+      index: "Facturas"
+      show: "Ver Factura"
+      new: "Nueva Factura"
+      edit: "Editar Factura"
+      back_to_invoices: "Volver a Facturas"
+      destroy: "Eliminar esta Factura"
+    users:
+      index: "Usuarios"
+      show: "Ver Usuario"
+    work_areas:
+      index: "Áreas de Trabajo"
+      show: "Ver Área de Trabajo"
+      new: "Nueva Área de Trabajo"
+      edit: "Editar Área de Trabajo"
+      back_to_work_areas: "Volver a Áreas de Trabajo"
+      destroy: "Eliminar esta Área de Trabajo"
+    subprojects:
+      index: "Subproyectos"
+      show: "Ver Subproyecto"
+      new: "Nuevo Subproyecto"
+      edit: "Editar Subproyecto"
+      back_to_subprojects: "Volver a Subproyectos"
+      destroy: "Eliminar este Subproyecto"
+    roles:
+      index: "Roles"
+      show: "Ver Rol"
+      new: "Nuevo Rol"
+      edit: "Editar Rol"
+      back_to_roles: "Volver a Roles"
+      destroy: "Eliminar este Rol"
+devise:
+  sessions:
+    user:
+      signed_in: "Has iniciado sesión correctamente."
+      signed_out: "Has cerrado sesión correctamente."
+      new:
+        sign_in: "Iniciar Sesión"
+  registrations:
+    user:
+      signed_up: "Tu cuenta ha sido creada con éxito."
+      updated: "Tu cuenta ha sido actualizada con éxito."
+      destroyed: "Tu cuenta ha sido eliminada."
+      edit: "Editar Cuenta"
+  passwords:
+    user:
+      send_instructions: "Se han enviado las instrucciones de restablecimiento de contraseña a tu correo."
+      updated: "Tu contraseña ha sido actualizada con éxito."
+      updated_not_active: "Tu contraseña ha sido actualizada, pero tu cuenta aún no está activa."
+  confirmations:
+    user:
+      send_instructions: "Se ha enviado un correo de confirmación a tu dirección."
+      confirmed: "Tu cuenta ha sido confirmada con éxito."
+  unlocks:
+    user:
+      send_instructions: "Se ha enviado un correo para desbloquear tu cuenta."
+      unlocked: "Tu cuenta ha sido desbloqueada con éxito."
+  failures:
+    user:
+      not_found_in_database: "No se encontró %{authentication}."
+      invalid: "Correo o contraseña inválidos."
+      already_authenticated: "Ya has iniciado sesión."
+      unconfirmed: "Tu cuenta no ha sido confirmada todavía."
+      locked: "Tu cuenta ha sido bloqueada."
+      timeout: "Tu sesión ha expirado."
+      inactive: "Tu cuenta no está activa."
+      last_attempt: "Último intento. Tu cuenta será bloqueada si fallas nuevamente."
+      locked_account: "Tu cuenta está bloqueada."
+  omniauth_callbacks:
+    user:
+      failure: "Autenticación fallida: %{reason}"

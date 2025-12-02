@@ -1,0 +1,37 @@
+<div id="<%= dom_id invoice %>" class="card">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.invoice.subproject') %>:</strong>
+      <p><%= invoice.subproject.name if invoice.subproject %></p>
+    </div>
+
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.invoice.file') %>:</strong>
+      <% if invoice.file.attached? %>
+        <%= link_to invoice.file.filename.to_s, rails_blob_path(invoice.file, disposition: "attachment"), class: "text-blue-600 hover:underline" %>
+      <% else %>
+        <p class="text-gray-400">Sin archivo</p>
+      <% end %>
+    </div>
+
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.invoice.supplier') %>:</strong>
+      <p><%= invoice.supplier %></p>
+    </div>
+
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.invoice.amount') %>:</strong>
+      <p class="text-lg font-semibold" style="color: var(--primary);"><%= number_to_currency(invoice.amount, unit: "S/ ") %></p>
+    </div>
+
+    <div>
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.invoice.date') %>:</strong>
+      <p><%= invoice.date %></p>
+    </div>
+
+    <div class="md:col-span-2">
+      <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.invoice.notes') %>:</strong>
+      <p class="text-gray-700"><%= invoice.notes %></p>
+    </div>
+  </div>
+</div>

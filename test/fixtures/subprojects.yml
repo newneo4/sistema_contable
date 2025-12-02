@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  work_area: one
+  name: MyString
+  description: MyText
+  budget: 9.99
+
+two:
+  work_area: two
+  name: MyString
+  description: MyText
+  budget: 9.99

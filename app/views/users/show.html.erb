@@ -1,0 +1,33 @@
+<% content_for :title, t('views.users.show') %>
+
+<div class="w-full">
+  <h1 class="mb-6"><%= t('views.users.show') %></h1>
+
+  <div class="card">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <strong class="block text-sm font-medium text-gray-500 mb-1">ID:</strong>
+        <p><%= @user&.id %></p>
+      </div>
+      
+      <div>
+        <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.user.name') %>:</strong>
+        <p class="text-lg font-semibold"><%= @user&.name %></p>
+      </div>
+      
+      <div>
+        <strong class="block text-sm font-medium text-gray-500 mb-1">DNI:</strong>
+        <p><%= @user&.dni %></p>
+      </div>
+      
+      <div>
+        <strong class="block text-sm font-medium text-gray-500 mb-1"><%= t('activerecord.attributes.user.role') %>:</strong>
+        <p><%= @user&.role&.name %></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-4 mt-6">
+    <%= link_to t('views.common.back'), users_path, class: "btn-secondary" %>
+  </div>
+</div>

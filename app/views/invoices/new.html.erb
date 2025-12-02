@@ -1,0 +1,9 @@
+<% content_for :title, t('views.invoices.new') %>
+
+<div class="w-full">
+  <h1 class="mb-6"><%= t('views.invoices.new') %></h1>
+
+  <%= render "form", invoice: @invoice %>
+
+  <%= link_to t('views.invoices.back_to_invoices'), invoices_path, class: "btn-secondary mt-4" %>
+</div>

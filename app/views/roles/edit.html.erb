@@ -1,0 +1,12 @@
+<% content_for :title, t('views.roles.edit') %>
+
+<div class="w-full">
+  <h1 class="mb-6"><%= t('views.roles.edit') %></h1>
+
+  <%= render "form", role: @role %>
+
+  <div class="flex gap-4 mt-4">
+    <%= link_to t('views.common.show'), @role, class: "btn-secondary" %>
+    <%= link_to t('views.roles.back_to_roles'), roles_path, class: "btn-secondary" %>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<% content_for :title, t('views.work_areas.new') %>
+
+<div class="w-full">
+  <h1 class="mb-6"><%= t('views.work_areas.new') %></h1>
+
+  <%= render "form", work_area: @work_area %>
+
+  <%= link_to t('views.work_areas.back_to_work_areas'), work_areas_path, class: "btn-secondary mt-4" %>
+</div>

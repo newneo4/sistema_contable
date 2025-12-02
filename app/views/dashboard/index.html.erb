@@ -1,0 +1,342 @@
+<% content_for :title do %>
+  Inicio
+<% end %>
+
+<div class="min-h-screen pb-8">
+  <!-- Header del Dashboard -->
+  <div class="mb-8">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="p-2 rounded-lg" style="background: var(--primary); color: white;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21l18 0"></path>
+          <path d="M5 21v-14l8 -4l8 4v14"></path>
+          <path d="M19 10l-9 -4l-9 4"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold" style="color: var(--text-primary);">
+          Bienvenido, <%= current_user.name %>
+        </h1>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          <%= Time.current.strftime("%A, %d de %B de %Y") %>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <% if current_user.role.id == 1 %>
+    <!-- Vista del ADMINISTRADOR -->
+    
+    <!-- Tarjeta de información del usuario -->
+    <div class="card mb-6" style="background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%); color: white;">
+      <div class="flex items-start justify-between">
+        <div>
+          <strong class="text-xl">Panel de Administración</strong>
+          <p class="text-sm opacity-90 my-2"><strong>DNI:</strong> <%= current_user.dni %></p>
+          <p class="text-sm opacity-90 mb-2"><strong>Rol:</strong> <%= current_user.role.name %></p>
+          <p class="text-sm opacity-90">Tienes acceso completo a todas las funcionalidades del sistema</p>
+        </div>
+        <div class="p-3 rounded-lg" style="background: rgba(255,255,255,0.2);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10h-10z"></path>
+            <path d="M12 12h10a10 10 0 0 1-10 10"></path>
+          </svg>
+        </div>
+      </div>
+      <%= link_to user_path(current_user), class: "btn-secondary mt-4 inline-block" do %>
+        <span class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Ver perfil completo
+        </span>
+      <% end %>
+    </div>
+
+    <!-- Módulos principales -->
+    <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">Módulos del Sistema</h3>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      
+      <!-- Gestión de Usuarios -->
+      <div class="card hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="p-2 rounded-lg" style="background: var(--primary); color: white;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855"></path></svg>
+          </div>
+          <h4 class="font-semibold" style="color: var(--text-primary);">Usuarios</h4>
+        </div>
+        <p class="text-sm mb-4" style="color: var(--text-secondary);">
+          Administra cuentas de usuario, asigna roles y controla permisos de acceso al sistema.
+        </p>
+        <%= link_to "Gestionar usuarios", users_path, class: "btn-primary w-full text-center block" %>
+      </div>
+
+      <!-- Roles del Sistema -->
+      <div class="card hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="p-2 rounded-lg" style="background: #e7e708; color: white;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+          </div>
+          <h4 class="font-semibold" style="color: var(--text-primary);">Roles</h4>
+        </div>
+        <p class="text-sm mb-4" style="color: var(--text-secondary);">
+          Define y configura roles con diferentes niveles de permisos y responsabilidades.
+        </p>
+        <%= link_to "Configurar roles", roles_path, class: "btn-primary w-full text-center block" %>
+      </div>
+
+      <!-- Áreas de Trabajo -->
+      <div class="card hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="p-2 rounded-lg" style="background: #059669; color: white;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </div>
+          <h4 class="font-semibold" style="color: var(--text-primary);">Áreas</h4>
+        </div>
+        <p class="text-sm mb-4" style="color: var(--text-secondary);">
+          Organiza departamentos y áreas de trabajo para una mejor estructura organizacional.
+        </p>
+        <%= link_to "Ver áreas", work_areas_path, class: "btn-primary w-full text-center block" %>
+      </div>
+
+      <!-- Subproyectos -->
+      <div class="card hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="p-2 rounded-lg" style="background: #dc2626; color: white;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <h4 class="font-semibold" style="color: var(--text-primary);">Subproyectos</h4>
+        </div>
+        <p class="text-sm mb-4" style="color: var(--text-secondary);">
+          Gestiona proyectos específicos y asigna recursos de manera eficiente.
+        </p>
+        <%= link_to "Administrar subproyectos", subprojects_path, class: "btn-primary w-full text-center block" %>
+      </div>
+
+    </div>
+
+    <!-- Sección de Facturas -->
+    <h3 class="text-xl font-semibold mb-4" style="color: var(--text-primary);">Gestión Financiera</h3>
+    
+    <div class="card mb-8" style="border-left: 4px solid var(--primary);">
+      <div class="flex items-start gap-4">
+        <div class="p-3 rounded-lg" style="background: var(--background-secondary);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h4 class="text-lg font-semibold mb-2" style="color: var(--text-primary);">Facturas y Documentos</h4>
+          <p class="text-sm mb-4" style="color: var(--text-secondary);">
+            Accede al módulo completo de facturación. Registra, visualiza y controla todas las facturas del sistema. 
+            Genera reportes, realiza búsquedas avanzadas y mantén un control detallado de la documentación contable.
+          </p>
+          <%= link_to invoices_path, class: "btn-primary inline-flex items-center gap-2" do %>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Ir a Facturas
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+  <% else %>
+    <!-- Vista del CONTADOR -->
+    
+    <!-- Tarjeta de información del usuario -->
+    <div class="card mb-6" style="background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%); color: white;">
+      <div class="flex items-start justify-between">
+        <div>
+          <strong class="text-xl font-semibold mb-3">Panel de Contador</strong>
+          <p class="text-sm opacity-90 my-2"><strong>DNI:</strong> <%= current_user.dni %></p>
+          <p class="text-sm opacity-90 mb-2"><strong>Rol:</strong> <%= current_user.role.name %></p>
+          <p class="text-sm opacity-90">Especializado en gestión de facturas y documentación contable</p>
+        </div>
+        <div class="p-3 rounded-lg" style="background: rgba(255,255,255,0.2);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+      </div>
+      <%= link_to user_path(current_user), class: "btn-secondary mt-4 inline-block" do %>
+        <span class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Ver perfil completo
+        </span>
+      <% end %>
+    </div>
+
+    <!-- Acceso principal a Facturas -->
+    <div class="card mb-6" style="border-left: 4px solid var(--primary);">
+      <div class="flex items-start gap-4">
+        <div class="p-4 rounded-lg" style="background: var(--primary); color: white;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-2xl font-bold mb-3" style="color: var(--text-primary);">Gestión de Facturas</h3>
+          <p class="text-sm mb-4" style="color: var(--text-secondary);">
+            Este es tu módulo principal de trabajo. Aquí podrás realizar todas las operaciones relacionadas con la documentación contable:
+          </p>
+          <ul class="space-y-2 mb-6 text-sm" style="color: var(--text-secondary);">
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Registrar nuevas facturas y documentos contables
+            </li>
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Consultar y editar facturas existentes
+            </li>
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Realizar búsquedas y filtros avanzados
+            </li>
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Generar reportes y exportar información
+            </li>
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Mantener un control detallado de la documentación
+            </li>
+          </ul>
+          <%= link_to invoices_path, class: "btn-primary inline-flex items-center gap-2 text-lg px-6 py-3" do %>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+            Acceder al Módulo de Facturas
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guía rápida para el contador -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      
+      <div class="card" style="background: var(--background-secondary);">
+        <div class="flex items-center gap-2 mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <h4 class="font-se  ibold" style="color: var(--text-primary);">Eficiencia</h4>
+        </div>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Utiliza los filtros y búsquedas para encontrar rápidamente las facturas que necesitas.
+        </p>
+      </div>
+
+      <div class="card" style="background: var(--background-secondary);">
+        <div class="flex items-center gap-2 mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <h4 class="font-semibold" style="color: var(--text-primary);">Precisión</h4>
+        </div>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Verifica todos los datos antes de guardar. La exactitud es fundamental en contabilidad.
+        </p>
+      </div>
+
+      <div class="card" style="background: var(--background-secondary);">
+        <div class="flex items-center gap-2 mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="22" y1="11" x2="16" y2="11"></line>
+          </svg>
+          <h4 class="font-semibold" style="color: var(--text-primary);">Soporte</h4>
+        </div>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Si necesitas acceso a más funciones, contacta con el administrador del sistema.
+        </p>
+      </div>
+
+    </div>
+
+  <% end %>
+
+  <!-- Información de sesión (común para todos) -->
+  <div class="card" style="background: var(--background-secondary);">
+    <div class="flex items-center gap-3 mb-4">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <h3 class="text-lg font-semibold" style="color: var(--text-primary);">Información de Sesión</h3>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <div>
+          <p style="color: var(--text-secondary);">Última conexión</p>
+          <p class="font-semibold" style="color: var(--text-primary);"><%= Time.current.strftime("%d/%m/%Y %H:%M") %></p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+        </svg>
+        <div>
+          <p style="color: var(--text-secondary);">Rol asignado</p>
+          <p class="font-semibold" style="color: var(--text-primary);"><%= current_user.role.name %></p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <div>
+          <p style="color: var(--text-secondary);">Estado</p>
+          <p class="font-semibold" style="color: #10b981;">Sesión Activa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

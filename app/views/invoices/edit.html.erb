@@ -1,0 +1,12 @@
+<% content_for :title, t('views.invoices.edit') %>
+
+<div class="w-full">
+  <h1 class="mb-6"><%= t('views.invoices.edit') %></h1>
+
+  <%= render "form", invoice: @invoice %>
+
+  <div class="flex gap-4 mt-4">
+    <%= link_to t('views.common.show'), @invoice, class: "btn-secondary" %>
+    <%= link_to t('views.invoices.back_to_invoices'), invoices_path, class: "btn-secondary" %>
+  </div>
+</div>

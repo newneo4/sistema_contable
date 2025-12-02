@@ -1,0 +1,30 @@
+<%= form_with(model: work_area, class: "contents") do |form| %>
+  <% if work_area.errors.any? %>
+    <div id="error_explanation" style="background-color: #fef2f2; color: var(--danger); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border: 1px solid #fecaca;">
+      <h2 style="font-size: 1rem; margin-bottom: 0.5rem;"><%= pluralize(work_area.errors.count, "error") %> prohibited this work_area from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% work_area.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <div class="form-group">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :description, class: "form-label" %>
+      <%= form.text_area :description, rows: 4, class: "form-input" %>
+    </div>
+
+    <div class="flex gap-4 mt-4">
+      <%= form.submit class: "btn-primary" %>
+      <%= link_to "Cancelar", work_areas_path, class: "btn-secondary" %>
+    </div>
+  </div>
+<% end %>

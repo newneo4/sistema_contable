@@ -1,0 +1,45 @@
+<% content_for :title, t('activerecord.models.work_area').pluralize %>
+
+<div class="w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex justify-between items-center mb-6">
+    <h1><%= t('activerecord.models.work_area')%></h1>
+    <%= link_to t('helpers.submit.create'), new_work_area_path, class: "btn-primary" %>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t('activerecord.attributes.work_area.name') %></th>
+          <th><%= t('activerecord.attributes.work_area.description') %></th>
+          <th><%= t('views.common.actions') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @work_areas.each do |work_area| %>
+          <tr>
+            <td><%= work_area.name %></td>
+            <td><%= work_area.description %></td>
+            <td>
+              <div class="flex gap-2">
+                <%= link_to t('views.common.show'), work_area, class: "btn-secondary" %>
+                <%= link_to t('views.common.edit'), edit_work_area_path(work_area), class: "btn-secondary" %>
+                <%= button_to t('views.common.delete'), work_area, method: :delete, class: "btn-danger", data: { turbo_confirm: t('views.common.confirm_delete') } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if @work_areas.empty? %>
+      <div class="p-4 text-center text-gray-500">
+        <%= t('views.common.no_records') %>
+      </div>
+    <% end %>
+  </div>
+</div>

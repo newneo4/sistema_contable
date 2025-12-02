@@ -1,0 +1,39 @@
+<% content_for :title, t('activerecord.models.role').pluralize %>
+
+<div class="w-full">
+  <div class="flex justify-between items-center mb-6">
+    <h1><%= t('activerecord.models.role') %></h1>
+    <%= link_to t('helpers.submit.create'), new_role_path, class: "btn-primary" %>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t('activerecord.attributes.role.name') %></th>
+          <th><%= t('views.common.actions') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @roles.each do |role| %>
+          <tr>
+            <td><%= role.name %></td>
+            <td>
+              <div class="flex gap-2">
+                <%= link_to t('views.common.show'), role, class: "btn-secondary" %>
+                <%= link_to t('views.common.edit'), edit_role_path(role), class: "btn-secondary" %>
+                <%= button_to t('views.common.delete'), role, method: :delete, class: "btn-danger", data: { turbo_confirm: t('views.common.confirm_delete') } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if @roles.empty? %>
+      <div class="p-4 text-center text-gray-500">
+        <%= t('views.common.no_records') %>
+      </div>
+    <% end %>
+  </div>
+</div>

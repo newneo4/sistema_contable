@@ -1,0 +1,59 @@
+<%= form_with(model: invoice, class: "contents", html: { multipart: true }) do |form| %>
+  <% if invoice.errors.any? %>
+    <div id="error_explanation" style="background-color: #fef2f2; color: var(--danger); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border: 1px solid #fecaca;">
+      <h2 style="font-size: 1rem; margin-bottom: 0.5rem;"><%= pluralize(invoice.errors.count, "error") %> prohibited this invoice from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% invoice.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <!-- SUBPROJECT SELECT -->
+    <div class="form-group">
+      <%= form.label :subproject_id, "Subproyecto", class: "form-label" %>
+      <%= form.collection_select :subproject_id, @subprojects, :id, :name,
+        { prompt: "Seleccione un subproyecto" },
+        class: "form-input"
+      %>
+    </div>
+
+    <!-- FILE UPLOAD -->
+    <div class="form-group">
+      <%= form.label :file, "Archivo (PDF, imagen, etc.)", class: "form-label" %>
+      <%= form.file_field :file, class: "form-input" %>
+    </div>
+
+    <!-- SUPPLIER -->
+    <div class="form-group">
+      <%= form.label :supplier, "Proveedor", class: "form-label" %>
+      <%= form.text_field :supplier, class: "form-input" %>
+    </div>
+
+    <!-- AMOUNT -->
+    <div class="form-group">
+      <%= form.label :amount, "Monto", class: "form-label" %>
+      <%= form.text_field :amount, class: "form-input" %>
+    </div>
+
+    <!-- DATE -->
+    <div class="form-group">
+      <%= form.label :date, "Fecha", class: "form-label" %>
+      <%= form.date_field :date, class: "form-input" %>
+    </div>
+
+    <!-- NOTES -->
+    <div class="form-group">
+      <%= form.label :notes, "Notas", class: "form-label" %>
+      <%= form.text_area :notes, rows: 4, class: "form-input" %>
+    </div>
+
+    <div class="flex gap-4 mt-4">
+      <%= form.submit "Guardar factura", class: "btn-primary" %>
+      <%= link_to "Cancelar", invoices_path, class: "btn-secondary" %>
+    </div>
+  </div>
+<% end %>
